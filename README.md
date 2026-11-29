@@ -17,18 +17,20 @@ the secret path is the access control. Guard each URL like a password.
 
 ## Setup
 
-1. Copy `.env.example` to `.env`, set `DOMAIN` and `MCP_SECRET`
-   (`openssl rand -hex 24`). Point DNS at the VPS.
-2. Create the shared network once:
-   ```bash
-   docker network create mcp-edge
-   ```
-3. Deploy the application containers first, then this edge. The edge starts with
-   no routes until it sees labels on the `mcp-edge` network.
-4. Start the edge:
-   ```bash
-   docker compose up -d
-   ```
+Point DNS at the VPS, then from your machine:
+
+```bash
+git clone https://github.com/kondratjev/mcp-edge.git
+cd mcp-edge
+cp .env.example .env   # set DOMAIN and MCP_SECRET: openssl rand -hex 24
+SYNC_ENV=1 VPS_SSH=user@host VPS_DIR=/opt/mcp-edge ./scripts/deploy.sh
+```
+
+The script creates the `mcp-edge` network, clones the repo on the VPS on first
+use, and starts Caddy. Deploy or restart application containers after that; the
+edge discovers their labels and reloads itself automatically. Routes can also
+appear later — Caddy keeps running with no routes until a labeled container
+joins the network.
 
 Caddy certificates stay in the `caddy_data` volume across rebuilds and image
 changes.
