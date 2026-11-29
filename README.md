@@ -1,5 +1,9 @@
 # mcp-edge
 
+[![Caddy](https://img.shields.io/badge/Caddy-2.13.1-1F88C0?logo=caddy)](https://caddyserver.com/)
+[![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](https://docs.docker.com/compose/)
+[![MCP](https://img.shields.io/badge/MCP-2025--06--18-7C3AED)](https://modelcontextprotocol.io/)
+
 Shared HTTPS edge for MCP servers running on one VPS. Caddy terminates TLS and
 joins the external `mcp-edge` Docker network. Application containers publish
 their own routes through Docker labels; the edge discovers them automatically,
