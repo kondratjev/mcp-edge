@@ -17,6 +17,8 @@ services:
       - caddy_data:/data
       - caddy_config:/config
     restart: unless-stopped
+    mem_limit: 256m
+    memswap_limit: 256m
 
 networks:
   mcp-edge:
